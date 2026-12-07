@@ -155,16 +155,18 @@ a{color:inherit}
 
 <style>
 .como{background:var(--teal);color:var(--tealink)}
-.como .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:36px}
+.como .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.hc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px 22px;transition:background .2s,transform .2s}
+.hc:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
 .como h3{font-size:19px;font-weight:600;margin-bottom:8px}
 .como p{margin:0;opacity:.85;font-size:15.5px}
-.num{width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin-bottom:14px}
-.num svg{width:18px;height:18px}
+.num{width:44px;height:44px;border-radius:12px;background:var(--acc);display:grid;place-items:center;margin-bottom:16px}
+.num svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tools{margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.15)}
 .tools h3{font-size:16px;margin-bottom:14px;opacity:.9}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;font-size:14.5px}
-@media(max-width:860px){.como .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.como .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.como .grid{grid-template-columns:1fr}}
 </style>
 <section class="band como" id="como-trabalho">
@@ -286,17 +288,27 @@ document.getElementById('case-list').innerHTML=cases.map((c,i)=>`
   </div>
 </details>`).join('');
 
+const ic={
+ alvo:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#fff"/>',
+ doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/>',
+ fluxo:'<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3a2 2 0 0 0 2 2H17.5v1"/><path d="m15.5 13 2 2 2-2"/>',
+ time:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>',
+ escudo:'<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ dados:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ lupa:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8.5 11a2.5 2.5 0 0 1 2.5-2.5"/>',
+ gov:'<path d="M3 9 12 4l9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 21h18"/>'
+};
 const how=[
- ["Visão e roadmap guiados por resultado","Defino a visão do produto e priorizo roadmap e backlogs alinhados à estratégia, acompanhados por OKRs e KPIs."],
- ["Do regulatório ao requisito","Traduzo regras regulatórias, comerciais e operacionais em épicos, histórias de usuário e critérios de aceite."],
- ["Processos antes das telas","Modelo processos as is / to be, inclusive em BPMN, e valido soluções com protótipos no Figma."],
- ["Perto do time de tecnologia","Conduzo refinamentos e plannings com squads no Brasil e na Colômbia, em português, inglês e espanhol."],
- ["Qualidade e adoção","Estruturo a homologação antes de cada release e faço a entrega formal e o treinamento das equipes em cada solução."],
- ["Decisões com dados","Acompanho métricas de uso e pesquisas de valor percebido, e uso IA generativa em análise, requisitos e discovery."]
+ ["alvo","Visão e roadmap guiados por resultado","Defino a visão do produto e priorizo roadmap e backlogs alinhados à estratégia, acompanhados por OKRs e KPIs."],
+ ["lupa","Discovery a partir de quem usa","Começo pelas dores reais de clientes e times internos, com o olhar de quem já esteve na operação do setor."],
+ ["doc","Do regulatório ao requisito","Traduzo regras regulatórias, comerciais e operacionais em épicos, histórias de usuário e critérios de aceite."],
+ ["fluxo","Processos antes das telas","Modelo processos as is / to be, inclusive em BPMN, e valido soluções com protótipos no Figma."],
+ ["time","Perto do time de tecnologia","Conduzo refinamentos e plannings com squads no Brasil e na Colômbia, em português, inglês e espanhol."],
+ ["escudo","Qualidade e adoção","Estruturo a homologação antes de cada release e faço a entrega formal e o treinamento das equipes em cada solução."],
+ ["dados","Decisões com dados","Acompanho métricas de uso e pesquisas de valor percebido, e uso IA generativa em análise, requisitos e discovery."],
+ ["gov","Voz do setor nas consultas públicas","Elaborei e submeti contribuições a consultas públicas da ANEEL e do MME, consolidando os insumos das áreas."]
 ];
-const bolt='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
-document.getElementById('how').innerHTML=how.map(h=>`<div><div class="num">${bolt}</div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('')
- +`<div><div class="num">${bolt}</div><h3>Voz do setor nas consultas públicas</h3><p>Elaborei e submeti contribuições a consultas públicas da ANEEL e do MME, consolidando os insumos das áreas.</p></div>`;
+document.getElementById('how').innerHTML=how.map(h=>`<div class="hc"><div class="num"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[h[0]]}</svg></div><h3>${h[1]}</h3><p>${h[2]}</p></div>`).join('');
 const tools=["Azure DevOps","Figma","Miro","Notion","Trello","Zoho CRM","Amplitude","Excel avançado e VBA","Microsoft 365 Copilot","Claude"];
 const navEl=document.getElementById('topnav'),nomeEl=document.getElementById('nome');
 if('IntersectionObserver' in window){const navObs=new IntersectionObserver(([e])=>navEl.classList.toggle('on',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'});navObs.observe(nomeEl);}else{navEl.classList.add('on');}
