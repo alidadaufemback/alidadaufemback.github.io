@@ -126,9 +126,11 @@ a{color:inherit}
   <div class="wrap">
     <h2>Sobre mim</h2>
     <div>
-      <p>São 11 anos de setor elétrico, boa parte deles do lado de quem opera. Comecei no backoffice de gestão de energia no Mercado Livre, passei pela comercialização e pela gestão de clientes e conheci de perto as dores de quem usa, no dia a dia, as soluções do setor.</p>
-      <p>Em 2022, cheguei à Erco como Product Owner para estruturar o produto digital da companhia no Brasil. Levei a base técnica do mercado (regras, cálculos e a lógica por trás de cada processo) e fui construindo na prática, junto ao time da matriz colombiana, a forma de gerir um produto digital. O resultado foi uma plataforma para consumidores varejistas, da migração ao pós-migração, e para os times comercial, de operações e parceiros.</p>
-      <p>Ter estado do outro lado me deu algo que levo para cada decisão de produto: empatia por quem usa. O que mais me motiva é ver uma solução resolvendo um problema real e fazendo diferença na rotina de alguém. Quero seguir construindo produtos que ajudem a moldar o futuro do setor elétrico.</p>
+      <p>São 11 anos de setor elétrico, boa parte deles do lado de quem opera.</p>
+      <p>No backoffice de gestão de energia, onde comecei minha carreira, aprendi a fundo as regras e os processos do Mercado Livre e passei a formar quem chegava à equipe. Em seguida, levei esse conhecimento para a comercialização e o relacionamento com clientes. Foram anos convivendo com as dores de quem usa, no dia a dia, as soluções do setor.</p>
+      <p>Em 2022, fui convidada a estruturar no Brasil o produto digital de uma startup internacional de soluções de energia. O produto nasceu voltado à medição setorizada de indústrias e, com o tempo, evoluiu para dar suporte à operação da comercializadora varejista do grupo. Cheguei com uma base técnica sólida em regras, cálculos e na lógica por trás dos processos do Mercado Livre e, junto ao time de desenvolvimento da matriz colombiana, aprendi na prática a gerir um produto digital.</p>
+      <p>O resultado foram duas frentes de produto: de um lado, uma plataforma para consumidores varejistas, que acompanha toda a jornada da migração ao pós-migração; do outro, soluções voltadas aos times de vendas e de operações e aos parceiros comerciais.</p>
+      <p>Ter estado do outro lado me deu algo que levo para cada decisão de produto: empatia por quem usa. O que mais me motiva é ver uma solução resolver um problema real e fazer diferença na rotina de alguém.</p>
     </div>
   </div>
 </section>
@@ -251,30 +253,30 @@ const cases=[
  {tag:"Comercializadora varejista · Produto digital",title:"Plataforma de gestão de energia: digital desde o primeiro cliente",
   hl:[["2,8/3","valor percebido pelos clientes"],["100%","da carteira na plataforma, sem relatórios manuais"]],
   ctx:"Uma comercializadora varejista iniciando operação no Brasil, com uma proposta clara: energia limpa, econômica e digital.",
-  prob:"Os clientes vinham do mercado cativo e não acompanhavam nenhum resultado. Com a migração para o Mercado Livre, passariam a ter economia, consumo e custos para monitorar. Entregar isso em relatórios manuais contradiria a proposta digital da empresa.",
-  role:"Product Owner responsável pela visão do produto, pelas regras de negócio e cálculos, pela priorização do MVP, pelos requisitos para o time de tecnologia, pela homologação das entregas e pelo treinamento das equipes.",
+  prob:"Como fazer clientes que nunca acompanharam seus resultados passarem a monitorar economia, consumo e custos depois da migração, sem recorrer a relatórios manuais que contradiriam a proposta digital da empresa?",
+  role:"Product Owner responsável pela visão do produto, regras de negócio e cálculos, priorização do MVP, requisitos para o time de tecnologia, homologação das entregas e treinamento das equipes.",
   how:"Decidimos que a plataforma estaria pronta, como MVP, já na migração do primeiro cliente, sem um processo paralelo de relatórios. A partir daí, a evolução foi guiada por métricas de uso e por pesquisas de valor percebido com os clientes.",
   feat:["Destaque: tela de custos evitáveis","Uma funcionalidade que reúne tudo o que o cliente pagou e poderia ter evitado: multa por ultrapassagem de demanda, energia reativa excedente e multa por atraso de pagamento. A ideia era mostrar que dá para otimizar os custos com energia sem reduzir o consumo. A tela estava disponível para todos os clientes."],
   res:["Toda a carteira atendida pela plataforma, sem relatórios manuais","Valor percebido de 2,8 de 3 nas pesquisas com clientes de 2024 e 2025","Uso da plataforma acompanhado por métricas de produto"]},
  {tag:"Comercializadora varejista · Processo comercial",title:"Automação comercial: mais propostas com o mesmo time",
   hl:[["+185%","de simulações"],["até −75%","no tempo de elaboração"]],
-  ctx:"O time comercial elaborava as propostas para potenciais clientes a partir das faturas de energia de cada empresa.",
-  prob:"O fluxo de geração de propostas tinha etapas manuais que limitavam quantas simulações o time conseguia fazer sem crescer a equipe.",
-  role:"Mapeamento do processo atual e do processo futuro, definição dos requisitos e das regras de cálculo, priorização e homologação das entregas.",
+  ctx:"O time comercial elaborava manualmente as propostas para potenciais clientes a partir das faturas de energia de cada empresa.",
+  prob:"Como aumentar o número de simulações e propostas sem crescer a equipe, se o fluxo dependia de etapas manuais?",
+  role:"Mapeamento do processo atual e do processo futuro, definição dos requisitos e das regras de cálculo, priorização e homologação das entregas, além da pesquisa e negociação com fornecedores de leitura automatizada de faturas.",
   how:"Modelei o fluxo as is / to be em BPMN e automatizei a geração de propostas, com integração ao CRM e a um fornecedor de leitura de faturas via API.",
   res:["Simulações cresceram 185% com a mesma equipe","Tempo de elaboração das propostas caiu até 75%"]},
  {tag:"Comercializadora varejista · Dados",title:"Ferramentas analíticas: dados para decidir mais rápido",
-  hl:[["~186 h","economizadas por ano"],["15 min–1 h","→ imediato"]],
-  ctx:"A análise das faturas de energia dos clientes era uma rotina frequente para o time.",
-  prob:"Cada análise levava de 15 minutos a 1 hora de trabalho manual.",
-  role:"Concepção e construção da ferramenta e definição das regras de análise.",
-  how:"Criei uma ferramenta conectada ao banco de dados que entrega a análise da fatura de forma imediata.",
-  feat:["Destaque: janela de renovação de contratos","Uma planilha conectada ao banco de dados que lista os contratos de cada cliente da carteira, atualiza o preço do último ano de contrato até a data mais recente e o compara com o preço negociado no dia para o primeiro ano descontratado. Antes, essa análise era manual e cruzava duas fontes diferentes. Com a ferramenta, o time passou a identificar as boas janelas para oferecer renovação e ganhou agilidade nas conversas com os clientes. Fui responsável pela lógica, pelas regras, pelo modelo e pela homologação; a conexão com o banco foi implementada pelo desenvolvedor do time."],
-  res:["Análise de faturas passou a ser imediata","Economia estimada de 186 horas por ano, o equivalente a 23 dias úteis"]},
+  hl:[["+360 h","economizadas por ano"],["30 min–1h20 → imediato","por cliente, todo mês"]],
+  ctx:"Todo mês, o time de operações analisava manualmente os resultados de cada cliente: verificação das faturas de distribuição, apuração da economia no Mercado Livre e acompanhamento de indicadores de gestão de energia. Parte dessas análises era obrigatória por contrato.",
+  prob:"Como transformar uma análise mensal obrigatória, que levava de 30 minutos a 1h20 de trabalho manual por cliente, em algo imediato?",
+  role:"Concepção e construção da ferramenta e definição das regras de cálculo e dos indicadores.",
+  how:"Criei uma ferramenta conectada ao banco de dados que entrega na hora a análise da fatura de distribuição, a apuração da economia no Mercado Livre e os indicadores de gestão de energia de cada cliente. Entre eles: variação de consumo e de demanda, ultrapassagem de demanda, custos com energia reativa e o confronto entre o volume faturado na nota fiscal de energia e o consumo da fatura de distribuição. As análises previstas em contrato também passaram a sair da ferramenta.",
+  feat:["Destaque: janela de renovação de contratos de energia","Uma planilha conectada ao banco de dados que lista os contratos de cada cliente da carteira, atualiza o preço do último ano de contrato até a data mais recente e o compara com o preço negociado no dia para o primeiro ano descontratado. Antes, essa análise era manual e cruzava duas fontes diferentes. Com a ferramenta, o time passou a identificar as boas janelas para oferecer renovação e ganhou agilidade nas conversas com os clientes. Fui responsável pela lógica, pelas regras, pelo modelo e pela homologação; a conexão com o banco foi implementada pelo desenvolvedor do time."],
+  res:["Análises mensais de cada cliente passaram a ser imediatas, incluindo as obrigatórias por contrato","Economia estimada de mais de 360 horas por ano, o equivalente a cerca de 46 dias úteis","Indicadores de gestão de energia disponíveis para toda a carteira"]},
  {tag:"Gestora e comercializadora · Mercado Livre",title:"Retenção de cliente com um swap de energia",
   hl:[["2×","faturamento mensal com o cliente"]],
-  ctx:"Atendimento a uma carteira de clientes de alto valor no Mercado Livre de Energia.",
-  prob:"Um cliente estava em risco de saída. Ele comprava energia incentivada I5 no mês a mês e no volume mínimo.",
+  ctx:"Responsável pelo atendimento a uma carteira de clientes de alto valor no Mercado Livre de Energia.",
+  prob:"Como reter um cliente em risco de saída, que comprava energia I5 no mês a mês e no volume mínimo?",
   role:"Principal ponto de contato do cliente, responsável pela análise e pela negociação.",
   how:"Negociei um swap de I5 para I1. Além do spread na operação, o acordo incluiu uma remuneração variável atrelada à economia gerada para o cliente.",
   res:["Cliente retido","Faturamento mensal com o cliente dobrou"]}
@@ -289,7 +291,7 @@ document.getElementById('case-list').innerHTML=cases.map((c,i)=>`
   </summary>
   <div class="body">
     <div><h4>Contexto</h4><p>${c.ctx}</p></div>
-    <div><h4>Problema</h4><p>${c.prob}</p></div>
+    <div><h4>O desafio</h4><p>${c.prob}</p></div>
     <div><h4>Meu papel</h4><p>${c.role}</p></div>
     <div><h4>Como resolvi</h4><p>${c.how}</p></div>
     ${c.feat?`<div class="full feat"><h4>${c.feat[0]}</h4><p>${c.feat[1]}</p></div>`:''}
@@ -308,7 +310,7 @@ const ic={
  gov:'<path d="M3 9 12 4l9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 21h18"/>'
 };
 const how=[
- ["alvo","Visão e roadmap guiados por resultado","Defino a visão do produto e priorizo roadmap e backlogs alinhados à estratégia, acompanhados por OKRs e KPIs."],
+ ["alvo","Visão e roadmap guiados por resultado","Defino a visão do produto, priorizo roadmap e backlogs alinhados à estratégia, acompanhados por OKRs e KPIs."],
  ["lupa","Discovery a partir de quem usa","Começo pelas dores reais de clientes e times internos, com o olhar de quem já esteve na operação do setor."],
  ["doc","Do regulatório ao requisito","Traduzo regras regulatórias, comerciais e operacionais em épicos, histórias de usuário e critérios de aceite."],
  ["fluxo","Processos antes das telas","Modelo processos as is / to be, inclusive em BPMN, e valido soluções com protótipos no Figma."],
