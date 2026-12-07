@@ -18,7 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f7f8f9,#0d1414);--ink:light-dark(#101a1b,#e8eeed);--soft:light-dark(#4a5a5b,#a3b3b2);--line:light-dark(#d9e0e0,#233131);--card:light-dark(#ffffff,#132020);--teal:light-dark(#14352a,#10291f);--tealink:#eef4f0;--acc:#ffd23f;--accink:#3d2e00;--acctext:light-dark(#8a6400,#ffd23f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--navh,56px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
@@ -39,17 +39,23 @@ a{color:inherit}
 .nav.on .wrap{justify-content:space-between;gap:8px 16px}.nav.on b{max-width:260px;opacity:1}
 .nav ul{display:flex;gap:4px 20px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:14.5px}
 .nav a{text-decoration:none;opacity:.85;padding:6px 0;display:inline-block}.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.nav ul{align-items:center}
+.nav .home{opacity:1;padding:0}.nav .home:hover{text-decoration:none}
+.totop{display:none}.nav.on .totop{display:block}
+.totop a{display:grid!important;place-items:center;width:34px;height:34px;padding:0!important;border-radius:50%;background:var(--acc);color:var(--accink);opacity:1!important}
+.totop a:hover{text-decoration:none!important;filter:brightness(1.05)}
 @media(max-width:600px){.nav ul{gap:2px 14px;font-size:14px}}
 </style>
 <nav class="nav" id="topnav" aria-label="Seções">
   <div class="wrap">
-    <b>Álida Daufemback</b>
+    <b><a href="#topo" class="home">Álida Daufemback</a></b>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#cases">Cases</a></li>
       <li><a href="#como-trabalho">Como trabalho</a></li>
       <li><a href="#formacao">Formação</a></li>
       <li><a href="#contato">Contato</a></li>
+      <li class="totop"><a href="#topo" aria-label="Voltar ao topo" title="Voltar ao topo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></li>
     </ul>
   </div>
 </nav>
@@ -73,7 +79,7 @@ a{color:inherit}
 @keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.4);opacity:0}}
 .stage{fill:var(--tealink);font:600 15px Archivo,sans-serif}.yr{fill:var(--tealink);opacity:.7;font:500 13px Inter,sans-serif}
 </style>
-<header class="band hero">
+<header class="band hero" id="topo">
   <div class="wrap">
     <div>
       <h1 id="nome">Álida Daufemback</h1>
@@ -314,6 +320,8 @@ const how=[
 document.getElementById('how').innerHTML=how.map(h=>`<div class="hc"><div class="num"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[h[0]]}</svg></div><h3>${h[1]}</h3><p>${h[2]}</p></div>`).join('');
 const tools=["Azure DevOps","Figma","Miro","Notion","Trello","Zoho CRM","Amplitude","Excel avançado e VBA","Microsoft 365 Copilot","Claude"];
 const navEl=document.getElementById('topnav'),nomeEl=document.getElementById('nome');
+const setNavH=()=>document.documentElement.style.setProperty('--navh',navEl.offsetHeight+'px');setNavH();
+if('ResizeObserver' in window){const navRo=new ResizeObserver(setNavH);navRo.observe(navEl);}
 if('IntersectionObserver' in window){const navObs=new IntersectionObserver(([e])=>navEl.classList.toggle('on',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'});navObs.observe(nomeEl);}else{navEl.classList.add('on');}
 document.getElementById('tools').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
 }
