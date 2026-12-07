@@ -33,14 +33,15 @@ a{color:inherit}
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:var(--teal);color:var(--tealink);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.nav b{font-family:Archivo;font-size:17px;letter-spacing:.01em}
+.nav{position:sticky;top:0;z-index:5;padding-inline:max(5vw,16px);background:var(--teal);color:var(--tealink);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:center;gap:0;padding:12px 0;flex-wrap:wrap}
+.nav b{font-family:Archivo;font-size:17px;letter-spacing:.01em;white-space:nowrap;max-width:0;overflow:hidden;opacity:0;transition:opacity .3s,max-width .3s}
+.nav.on .wrap{justify-content:space-between;gap:8px 16px}.nav.on b{max-width:260px;opacity:1}
 .nav ul{display:flex;gap:4px 20px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:14.5px}
 .nav a{text-decoration:none;opacity:.85;padding:6px 0;display:inline-block}.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){.nav ul{gap:2px 14px;font-size:14px}}
 </style>
-<nav class="nav" aria-label="Seções">
+<nav class="nav" id="topnav" aria-label="Seções">
   <div class="wrap">
     <b>Álida Daufemback</b>
     <ul>
@@ -73,7 +74,7 @@ a{color:inherit}
 <header class="band hero">
   <div class="wrap">
     <div>
-      <h1>Álida Daufemback</h1>
+      <h1 id="nome">Álida Daufemback</h1>
       <p class="role">Product Owner de produtos digitais para gestão e comercialização de energia.</p>
       <p class="years">11 anos de setor elétrico, do backoffice ao produto.</p>
       <p class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Blumenau/SC · aberta a mudança e remoto</p>
@@ -296,6 +297,8 @@ const bolt='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13
 document.getElementById('how').innerHTML=how.map(h=>`<div><div class="num">${bolt}</div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('')
  +`<div><div class="num">${bolt}</div><h3>Voz do setor nas consultas públicas</h3><p>Elaborei e submeti contribuições a consultas públicas da ANEEL e do MME, consolidando os insumos das áreas.</p></div>`;
 const tools=["Azure DevOps","Figma","Miro","Notion","Trello","Zoho CRM","Amplitude","Excel avançado e VBA","Microsoft 365 Copilot","Claude"];
+const navEl=document.getElementById('topnav'),nomeEl=document.getElementById('nome');
+if('IntersectionObserver' in window){const navObs=new IntersectionObserver(([e])=>navEl.classList.toggle('on',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'});navObs.observe(nomeEl);}else{navEl.classList.add('on');}
 document.getElementById('tools').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
 }
 </script>
