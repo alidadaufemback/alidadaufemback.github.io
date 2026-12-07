@@ -44,11 +44,15 @@ a{color:inherit}
 .totop{display:none}.nav.on .totop{display:block}
 .totop a{display:grid!important;place-items:center;width:34px;height:34px;padding:0!important;border-radius:50%;background:var(--acc);color:var(--accink);opacity:1!important}
 .totop a:hover{text-decoration:none!important;filter:brightness(1.05)}
-@media(max-width:600px){.nav ul{gap:2px 14px;font-size:14px}}
+.nav.on .totop-m{display:none}
+@media(max-width:600px){.nav ul{gap:2px 14px;font-size:14px}
+.nav.on .wrap{gap:6px 12px}.nav.on .totop-m{display:block;margin-left:auto}
+.nav.on ul{width:100%;justify-content:space-between;gap:2px 12px;font-size:13.5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav.on ul a{white-space:nowrap}.nav.on ul .totop{display:none}}
 </style>
 <nav class="nav" id="topnav" aria-label="Seções">
   <div class="wrap">
     <b><a href="#topo" class="home">Álida Daufemback</a></b>
+    <span class="totop totop-m"><a href="#topo" aria-label="Voltar ao topo" title="Voltar ao topo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></span>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#cases">Cases</a></li>
@@ -126,7 +130,7 @@ a{color:inherit}
   <div class="wrap">
     <h2>Sobre mim</h2>
     <div>
-      <p>São 11 anos de setor elétrico e uma convicção: bons produtos nascem de quem conhece o negócio por dentro.</p>
+      <p>São 11 anos de setor elétrico, boa parte deles do lado de quem opera.</p>
       <p>No backoffice de gestão de energia, onde comecei minha carreira, aprendi a fundo as regras e os processos do Mercado Livre e passei a formar quem chegava à equipe. Em seguida, levei esse conhecimento para a comercialização e o relacionamento com clientes. Foram anos convivendo com as dores de quem usa, no dia a dia, as soluções do setor.</p>
       <p>Em 2022, fui convidada a estruturar no Brasil o produto digital de uma startup internacional de soluções de energia. O produto nasceu voltado à medição setorizada de indústrias e, com o tempo, evoluiu para dar suporte à operação da comercializadora varejista do grupo. Cheguei com uma base técnica sólida em regras, cálculos e na lógica por trás dos processos do Mercado Livre e, junto ao time de desenvolvimento da matriz colombiana, aprendi na prática a gerir um produto digital.</p>
       <p>O resultado foram duas frentes de produto: de um lado, uma plataforma para consumidores varejistas, que acompanha toda a jornada da migração ao pós-migração; do outro, soluções voltadas aos times de vendas e de operações e aos parceiros comerciais.</p>
